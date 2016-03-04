@@ -4,7 +4,8 @@
 
 [[Creating linq objects|Creating $linq Objects]]
 
-[[Using linq objects]]
+[[Using linq objects|Using $linq Objects]]
+
 ## Operators
 1. [[where]]
 1. [[select]]
