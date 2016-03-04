@@ -2,7 +2,7 @@
 (under construction)
 
 
-[[Creating linq objects]]
+[[Creating linq objects|Creating $linq Objects]]
 
 [[Using linq objects]]
 ## Operators
