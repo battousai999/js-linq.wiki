@@ -2,7 +2,7 @@
 
 Most of the functions on the $linq class return a new $linq object.  This makes the $linq class follow a fluent API model, that allows the chaining of $linq functions.  For example:
 
-```
+```javascript
 var arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 // col = [500, 400, 300, 200, 100]
@@ -33,7 +33,7 @@ And, finally, one $linq function (namely, the 'foreach' function) returns nothin
 
 None of the functions on a $linq class inherently modify the objects they contain.  Each $linq function that returns a $linq object returns an entirely new $linq object.  This means that a $linq object can be reused multiple times and continually represets the same sequence of objects.  For example:
 
-```
+```javascript
 var arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 var seq = $linq(arr);
@@ -49,7 +49,7 @@ var col3 = seq.select("x => x * 10").toArray();
 ```
 Note that nothing stops any of the predicates, selectors, comparers, etc. passed to $linq functions from modifying the items within the $linq sequence.  When the $linq constructor makes a copy of the array passed to it, it makes a shallow copy--that is, it does not make copies of the objects within the array, only of the array itself.  For example:
 
-```
+```javascript
 var arr = [{id: 1, name: 'steve'},
     {id: 2, name: 'lauren'},
     {id: 3, name: 'jackson'},
