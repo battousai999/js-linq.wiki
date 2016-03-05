@@ -19,6 +19,8 @@ var name2 = $linq(arr).first("x => x.age < 20").name;
 
 The *firstOrDefault* linq operator behaves like the *first* operator, except that the *firstOrDefault* operator will return the given default value if the collection is empty (when a predicate is not given) or if there is no element that satisfies the given predicate.
 
+As of version 1.4, the *firstOrDefault* operator can be called with a single parameter that is a function--without a default value parameter.  In this case, the function will be considered to be the predicate and the default value will be considered as null.  Note, that only an explicit function value can be used in this case--"lambda expression" strings (e.g., "x => x.id") can only be used as the predicate if an explicit default value parameter is passed.
+
 ```javascript
 var arr = [{name: 'John', age: 27},
     {name: 'Allen', age: 20},
@@ -30,6 +32,14 @@ var name1 = $linq([]).firstOrDefault({name: "none"}).name;
 
 // name2 = 'no one'
 var name2 = $linq(arr).firstOrDefault({name: "no one"}, "x => x.age < 10").name;
+
+// name3 = 'Peter'
+var temp3 = $linq(arr).firstOrDefault(function (x) { return x.age == 18; });
+var name3 = (temp3 == null ? "" : temp3.name);
+
+// name4 = ""
+var temp4 = $linq(arr).firstOrDefault(function (x) { return x.age == 36; });
+var name4 = (temp4 == null ? "" : temp4.name);
 ```
 
 # single()
@@ -64,8 +74,8 @@ var arr = [{name: 'John', age: 27},
 // val1 = 3
 var val1 = $linq([]).singleOrDefault(3);
 
-// name1 = 'multiple'
-var name1 = $linq(arr).singleOrDefault({name: 'multiple'}, "x => x.age >= 27").name;
+// name1 = 'none'
+var name1 = $linq(arr).singleOrDefault({name: 'none'}, "x => x.age >= 29").name;
 ```
 
 # singleOrFallback()
@@ -75,13 +85,14 @@ The *singleOrFallback* linq operator behaves like the *single* operator, except 
 Note, that the *singleOrFallback* operator will still throw an exception if there is more than one element in the collection.
 
 ```javascript
-var arr = [{name: 'John', age: 27},
-    {name: 'Allen', age: 20},
-    {name: 'Peter', age: 18},
-    {name: 'Susan', age: 23}];
+var arr = [{name: 'John', age: 27}];
     
 // val1 = 4
 var val1 = $linq([]).singleOrFallback("() => arr.length");
+
+// val2 = 'No one'
+var temp2 = $linq(arr).singleOrDefault("() => { name: 'No one' }");
+var val2 = temp2.name;
 ```
 
 # last()
@@ -105,8 +116,10 @@ var name2 = $linq(arr).last("x => x.age < 22").name;
 
 The *lastOrDefault* linq operator behaves like the *last* operator, except that the *lastOrDefault* operator will return the given default value if the collection is empty (when a predicate is not given) or if there is no element that satisfies the given predicate.
 
+As of version 1.4, the *lastOrDefault* operator can be called with a single parameter that is a function--without a default value parameter.  In this case, the function will be considered to be the predicate and the default value will be considered as null.  Note, that only an explicit function value can be used in this case--"lambda expression" strings (e.g., "x => x.id") can only be used as the predicate if an explicit default value parameter is passed.
+
 ```javascript
-var arr = [{name: 'John', age: 27},
+var arr = [{name: 'John', age: 16},
     {name: 'Allen', age: 20},
     {name: 'Peter', age: 18},
     {name: 'Susan', age: 23}];
@@ -116,4 +129,12 @@ var name1 = $linq([]).lastOrDefault({name: "none"}).name;
 
 // name2 = 'no one'
 var name2 = $linq(arr).lastOrDefault({name: "no one"}, "x => x.age < 10").name;
+
+// name3 = ""
+var temp3 = $linq(arr).lastOrDefault(function (x) { return x.age < 10; });
+var name3 = (temp3 == null ? "" : temp3.name);
+
+// name4 = 'Allen'
+var temp4 = $linq(arr).lastOrDefault(function (x) { return (x.age >= 20) && (x.age % 2 == 0); });
+var name4 = (temp4 == null ? "" : temp4.name);
 ```
