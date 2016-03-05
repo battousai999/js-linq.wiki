@@ -14,7 +14,7 @@
 1. [[concat]]
 1. [[selectMany]]
 1. [[any, all]]
-1. [[first, firstOrDefault, single, singleOrDefault, singleOrFallback, last, lastOrDefault|first]]
+1. [[first, firstOrDefault, single, singleOrDefault, singleOrFallback, last, lastOrDefault|first, single, last]]
 1. [[defaultIfEmpty]]
 1. [[distinct, distinctBy|distinct, distinctBy]]
 1. [[union]]
