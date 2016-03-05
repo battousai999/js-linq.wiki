@@ -23,7 +23,7 @@ There are some $linq functions, however, that return something other than a new 
 Some $linq functions return different representations of the sequence, such as:
 
 * toArray
-* toDicationary
+* toDictionary
 * toDelimitedString
 * toJQuery
 
@@ -31,7 +31,7 @@ And, finally, one $linq function (namely, the 'foreach' function) returns nothin
 
 # Non-mutating nature
 
-None of the functions on a $linq class inherently modify the objects they contain.  Each $linq function that returns a $linq object returns an entirely new $linq object.  This means that a $linq object can be reused multiple times and continually represets the same sequence of objects.  For example:
+None of the linq operators on the $linq class inherently modify the objects they contain.  Each $linq function that returns a $linq object returns an entirely new $linq object.  This means that a $linq object can be reused multiple times and continually represets the same sequence of objects.  For example:
 
 ```javascript
 var arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
