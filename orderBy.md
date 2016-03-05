@@ -59,7 +59,7 @@ var col1 = $linq(arr)
 
 # thenBy()
 
-The *thenBy* linq operator can be used immediately after the *orderBy* (or *orderByDescending*) operator to provide a second level of sorting (i.e., sorting that is applied when the orderBy compares two elements as equal) in ascending order.  The *thenBy* operator can also be used after another *thenBy* (or *thenByDescending*) operator to provide further levels of sorting.  If the *thenBy* operator is used following any other linq operator (or by itself), an exception will be thrown.
+The *thenBy* linq operator can be used immediately after the *orderBy* (or *orderByDescending*) operator to provide a second level of sorting (i.e., sorting that is applied when the orderBy compares two elements as equal) in ascending order.  The *thenBy* operator can also be used after another *thenBy* (or *thenByDescending*) operator to provide further levels of sorting.  If the *thenBy* operator is used after any linq operator other than *orderBy*, then an exception will be thrown.
 
 ```javascript
 var arr = [{id: 1, year: 2000, month: 5, day: 22},
