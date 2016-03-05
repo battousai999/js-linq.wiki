@@ -26,10 +26,10 @@ In addition to an array, the $linq() and linq.from() methods will accept:
 
 Parameter Value | linq Object Result
 --------------- | ------------------
-"null" | an empty linq object
+null | an empty linq object
 a jQuery object | a linq object containing the same elements that the jQuery object enumerates
 another linq object | a copy of the given linq object
-any other object | a linq object containing parameter value as a single object
+any other object | a linq object containing the parameter value as a single object
 
 ```javascript
 // arr1 = []
