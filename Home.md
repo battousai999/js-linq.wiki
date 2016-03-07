@@ -30,7 +30,7 @@
 1. [[sum, average|sum, average]]
 1. [[min, minBy, max, maxBy|min, minBy, max, maxBy]]
 1. [[contains]]
-1. [[sequenceEqual, sequenceEquivalent|sequenceEquals, sequenceEquivalent]]
+1. [[sequenceEqual, sequenceEquivalent|sequenceEqual, sequenceEquivalent]]
 1. [[zip]]
 1. [[elementAt, elementAtOrDefault|elementAt, elementAtOrDefault]]
 1. [[skipUntil, takeUntil|skipUntil, takeUntil]]
