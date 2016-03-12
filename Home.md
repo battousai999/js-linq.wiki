@@ -1,6 +1,4 @@
 # Documentation
-(under construction)
-
 
 [[Creating linq objects|Creating $linq Objects]]
 
