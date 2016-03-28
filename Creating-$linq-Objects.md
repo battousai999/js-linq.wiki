@@ -72,6 +72,19 @@ var pattern1 = "\\w+";
 var pattern2 = /\w+/;
 
 // arr1 and arr2 will both equal ['This', 'is', 'a', 'test']
-var arr1 = linq.matches(text, pattern1);
-var arr2 = linq.matches(text, pattern2);
+var arr1 = linq.matches(text, pattern1).toArray();
+var arr2 = linq.matches(text, pattern2).toArray();
+```
+
+## linq.properties()
+The linq.properties method creates a linq object that contains the properties of an object (represented in the resultant collection as "key-value" pairs).  This method can be passed two optional parameters that specify the names of the "key" property and the "value" property in the resultant collection.
+
+```javascript
+var obj = { id: 100, name: 'John', locationCode: 'UT1002' };
+
+// col1 = [{key: 'id', value: 100}, {key: 'name', value: 'John'}, {key: 'locationCode', value: 'UT1002'}]
+var col1 = linq.properties(obj).toArray();
+
+// col2 = [{n: 'id', v: 100}, {n: 'name', v: 'John'}, {n: 'locationCode', v: 'UT1002'}]
+var col2 = linq.properties(obj, 'n', 'v').toArray();
 ```
