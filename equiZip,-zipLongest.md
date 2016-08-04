@@ -22,14 +22,14 @@ var col2 = $linq(arr1)
 
 The *zipLongest* linq operator returns a new linq object that contains the elements of the collection "zipped-up" with the elements of the "second" collection such that each value of the returned collection is a projection based upon the corresponding values of the originating and the second collections.  
 
-The *zipLongest* operator also takes two parameters ("defaultForFirst" and "defaultForSecond") that are used if the size of the originating collection and the second collection are not equal.  If they are not equal, then the shorter of the collections will be augmented with its corresponding "default" value.
+The *zipLongest* operator also takes two parameters ("defaultForFirst" and "defaultForSecond") that are used if the size of the originating collection and the second collection are not equal.  If their sizes are not equal, then the shorter of the collections will be augmented with its corresponding "default" value.
 
 ```javascript
 var arr1 = ['a', 'b', 'c', 'd', 'e'];
 var arr2 = [1, 2, 3, 4, 5];
 
 // col1 = ['a1', 'b2', 'c3', 'd4', 'e5']
-var col1 = $linq(arr1).zipLongest(arr2, "(x, y) => x + y", "-", 0).toArray();
+var col1 = $linq(arr1).zipLongest(arr2, "-", 0, "(x, y) => x + y").toArray();
 
 // col2 = [{letter: 'a', number: 1}, 
 //    {letter: 'b', number: 2}, 
@@ -38,7 +38,7 @@ var col1 = $linq(arr1).zipLongest(arr2, "(x, y) => x + y", "-", 0).toArray();
 //    {letter: '-', number: 5}]
 var col2 = $linq(arr1)
     .take(3)
-    .zipLongest(arr2, "(x, y) => {letter: x, number: y}", "-", 0)
+    .zipLongest(arr2, "-", 0, "(x, y) => {letter: x, number: y}")
     .toArray();
     
 // col3 = [{letter: 'a', number: 1}, 
@@ -48,6 +48,6 @@ var col2 = $linq(arr1)
 //    {letter: 'e', number: 0}]
 var temp = $linq(arr2).take(3);
 var col3 = $linq(arr1)
-    .zipLongest(temp, "(x, y) => {letter: x, number: y}", "-", 0)
+    .zipLongest(temp, "-", 0, "(x, y) => {letter: x, number: y}")
     .toArray();
 ```
